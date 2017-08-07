@@ -8,6 +8,9 @@ forsuredbcompiler analyzes your source code at compile time and generates two th
 ## Philosophy
 forsuredb is pretty opinionated about how client applications should handle persisted data. forsuredb is also opinionated about how developers should be spending their time.
 
+### Deliver Faster by focusing on "what" rather than "how"
+Especially on Android, database migrations and updating database queries that occur throughout your app takes time. Because you get a custom querying API generated for you, you don't need to write a custom migration or maintain your database version. This frees you to spend time on the app's business objectives--adding features/fixing bugs, etc.
+
 ### Reduce Object overhead
 The jdbc ```ResultSet``` or Android ```Cursor``` does a good job at giving you access to exactly the parts of the data that you need. Unfortunately, this often comes at the expense of having a clean API. For example, with an Android ```Cursor```, you have to know either the column name or the column index as well as the data type at the point you want to access the data.
 
@@ -17,9 +20,6 @@ forsuredb gives you both. Idiomatic forsuredb has you create one object that is 
 
 ### Fast Prototyping and Declarative Syntax
 forsuredb provides a declarative, annotations-based syntax that puts no implementation responsibility on the application developer. This makes it really quick to spin up a data schema to get a feel for what kinds of things your database can do. If your current schema doesn't meet your needs, just change the schema and use the ```dbmigrate``` task provided by the [forsuredbplugin gradle plugin](https://github.com/ryansgot/forsuredbplugin) to edit the schema.
-
-### Deliver Faster
-Especially on Android, database migrations and updating database queries that occur throughout your app takes time. Because you get a custom querying API generated for you, you don't need to write a custom migration or maintain your database version. This frees you to spend time on the app's business objectives--adding features/fixing bugs, etc.
 
 ## Why "anti-ORM?"
 ORMs are Object Relational Mappings. In other words one or more objects will get created upon querying the database for each record of a relation that you use. Especially when you only want to access one or two fields of each record, it can be wasteful to serialize/deserialize a full object.
