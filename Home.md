@@ -1,4 +1,8 @@
 Welcome to the forsuredbcompiler and forsuredbapi - The open-source code generator and querying primitives portion of the anti-ORM forsuredb project.
+The other parts of the forsuredb project are:
+- [forsuredbandroid](https://github.com/ryansgot/forsuredbandroid) to integrate with Android Platform and provide good tooling such as ```FSCursor```, ```FSCursorLoader```, and ```FSCursorRecyclerViewAdapter```
+- [forsuredbsqlitelib](https://github.com/ryansgot/forsuredbsqlitelib) to integrate with SQLite DBMS
+- [forsuredbplugin](https://github.com/ryansgot/forsuredbplugin) to make configuring forsuredb easier by way of a gradle extension (called "forsuredb")
 
 ## What does forsuredbcompiler do?
 forsuredbcompiler analyzes your source code at compile time and generates two things for you:
