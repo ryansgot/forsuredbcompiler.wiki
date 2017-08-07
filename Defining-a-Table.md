@@ -6,7 +6,7 @@ Suppose you wanted to define a table that looked like this:
 | ness | ness@onett.com | rockin |
 | paula | paula@twoson.com | freeze |
 | jeff | jeff@winters.com | NULL |
-| poo | jeff@dalaam.com | starstorm |
+| poo | poo@dalaam.com | starstorm |
 
 Then you would create a Java interface that looks like this:
 ```java
