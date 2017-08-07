@@ -22,16 +22,16 @@ public interface EarthboundTable extends FSGetApi {
 Then, when you compile your code, you'll get a querying api that allows you to write queries like this:
 ```java
 Retriever r = ForSure.earthboundTable()
-        .find()  // <-- enters you into the finding context (from the resolving context)
-                .byNotDeleted()  // <-- deleted is a column that you get automatically for the purpose of soft-deleting records
-                .and().byCharacterNameBetweenInclusive("j").and("p") // <-- filters out anything less than j and anything equal to p or greater
-                .then() // <-- takes you out of finding context and back to resolving context
-        .order() // <-- enters you into the ordering context (from the resolving context)
-                .byEmail(OrderBy.Order.ASC) // <-- orders the results by email in ascending order
-                .then() // <-- takes you out of the ordering context and back to resolving context
-        .get();   // <-- executes a SELECT * FROM earthbound WHERE character_name >= 'j' AND character_name < 'p' ORDER BY email ASC;
+        .find()
+                .byNotDeleted()
+                .and().byCharacterNameBetweenInclusive("j").and("p")
+                .then()
+        .order()
+                .byEmail(OrderBy.Order.ASC)
+                .then()
+        .get();
 ```
-The above would return two records--jeff and ness.
+When ```get()``` is called, SQL equivalent to ```SELECT * FROM earthbound WHERE character_name >= 'j' AND character_name < 'p' ORDER BY email ASC;``` is executed. The above would return two records--jeff and ness.
 You can treat the ```Retriever``` just like you would a ```Cursor``` (in fact, in Android, it will be a ```CursorWrapper```). Then suppose you just wanted to get the psi column off of the returned records:
 ```java
 EarthboundTable api = ForSure.earthboundTable().getApi();
