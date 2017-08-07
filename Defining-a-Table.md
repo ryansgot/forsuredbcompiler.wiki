@@ -42,6 +42,7 @@ if (r.moveToFirst()) {
     while (r.moveToNext());
 }
 ```
+You may have noticed the ```then()``` method gets called a few times. Call the ```then()``` method when you're ready to switch querying contexts to the previous context. This will be even more important when we move on to joins.
 
 ## Storing/Updating Records
 The API for accessing records and the API for storing records is very similar. Suppose I wanted to store the four records in the table above:
