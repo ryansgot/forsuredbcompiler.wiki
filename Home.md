@@ -1,8 +1,10 @@
 Welcome to the forsuredbcompiler and forsuredbapi - The open-source code generator and querying primitives portion of the anti-ORM forsuredb project.
 The other parts of the forsuredb project are:
-- [forsuredbandroid](https://github.com/ryansgot/forsuredbandroid) to integrate with Android Platform and provide good tooling such as ```FSCursor```, ```FSCursorLoader```, and ```FSCursorRecyclerViewAdapter```
-- [forsuredbsqlitelib](https://github.com/ryansgot/forsuredbsqlitelib) to integrate with SQLite DBMS
-- [forsuredbplugin](https://github.com/ryansgot/forsuredbplugin) to make configuring forsuredb easier by way of a gradle extension (called "forsuredb")
+- The platform integration library
+  - For android, [forsuredbandroid](https://github.com/ryansgot/forsuredbandroid) to integrate with Android Platform
+  - For Java [forsuredbjdbc](https://github.com/ryansgot/forsuredbcompiler/forsuredbjdbc)
+- [sqlitelib](https://github.com/ryansgot/forsuredbcompiler/sqlitelib) to integrate with SQLite
+- [forsuredbplugin](https://github.com/ryansgot/forsuredbplugin) to make configuring forsuredb easier by way of a gradle plugin
 
 ## What does forsuredbcompiler do?
 forsuredbcompiler analyzes your source code at compile time and generates two things for you:
@@ -31,4 +33,4 @@ Forsuredb has been split such that code generation can be utilized to work with 
 ## Why "anti-ORM?"
 ORMs are Object Relational Mappings. In other words one or more objects will get created upon querying the database for each record of a relation that you use. Especially when you only want to access one or two fields of each record, it can be wasteful to serialize/deserialize a full object.
 
-Additionally, ORMs are pretty tightly coupled to the representation of the objects as records in tables. In order to get around this limitation, the ```FSDocStoreGetApi``` was developed such that the database have both the features of a relational database and a document store. Because of this, you can mix/match document store and relational database features.
+Additionally, ORMs are pretty tightly coupled to the representation of the objects as records in tables. In order to get around this limitation, the ```FSDocStoreGetApi``` was developed such that the database have both the features of a relational database and a document store. Because of this, you can mix/match document store and relational database features, choosing the API based upon the data that you want and how you access it.
