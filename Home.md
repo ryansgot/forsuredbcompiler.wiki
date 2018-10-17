@@ -2,14 +2,14 @@ Welcome to the forsuredbcompiler and forsuredbapi - The open-source code generat
 The other parts of the forsuredb project are:
 - The platform integration library
   - For android, [forsuredbandroid](https://github.com/ryansgot/forsuredbandroid) to integrate with Android Platform
-  - For Java [forsuredbjdbc](https://github.com/ryansgot/forsuredbcompiler/forsuredbjdbc)
-- [sqlitelib](https://github.com/ryansgot/forsuredbcompiler/sqlitelib) to integrate with SQLite
+  - For Java [forsuredbjdbc](https://github.com/ryansgot/forsuredbcompiler/tree/master/forsuredbjdbc)
+- [sqlitelib](https://github.com/ryansgot/forsuredbcompiler/tree/master/sqlitelib) to integrate with SQLite
 - [forsuredbplugin](https://github.com/ryansgot/forsuredbplugin) to make configuring forsuredb easier by way of a gradle plugin
 
 ## What does forsuredbcompiler do?
 forsuredbcompiler analyzes your source code at compile time and generates two things for you:
 1. A typesafe, fluent database querying API (like a DAO) based upon the interface you have declared.
-2. A set of database migrations that should be applied at runtime to migrate your app's schema to the one that the API generated in step 1 expects (don't worry--the [forsuredbsqlitelib library](https://github.com/ryansgot/forsuredbsqlitelib) understands how to generate the SQL and the [forsuredbandroid library](https://github.com/ryansgot/forsuredbandroid) understands when to apply the SQL)
+2. A set of database migrations that should be applied at runtime to migrate your app's schema to the one that the API generated in step 1 expects (don't worry--the [sqlitelib](https://github.com/ryansgot/forsuredbcompiler/tree/master/sqlitelib) understands how to generate the SQL and the [forsuredbandroid library](https://github.com/ryansgot/forsuredbandroid) understands when to apply the SQL)
 
 ## Philosophy
 forsuredb is pretty opinionated about how client applications should handle persisted data. forsuredb is also opinionated about how developers should be spending their time.
